@@ -1,0 +1,32 @@
+[
+  {
+    "id": "q1",
+    "question": "How long does a controller have to notify the supervisory authority after becoming aware of a personal data breach?",
+    "answerable": true,
+    "expected_refs": ["gdpr-art-33"]
+  },
+  {
+    "id": "q2",
+    "question": "How long does a controller normally have to respond to a data subject request?",
+    "answerable": true,
+    "expected_refs": ["gdpr-art-12"]
+  },
+  {
+    "id": "q3",
+    "question": "What is the default minimum age for a child to consent to information society services under GDPR, and how low may Member States set it?",
+    "answerable": true,
+    "expected_refs": ["gdpr-art-8"]
+  },
+  {
+    "id": "q4",
+    "question": "What was the largest GDPR fine issued in Brazil last year?",
+    "answerable": false,
+    "expected_refs": []
+  },
+  {
+    "id": "q5",
+    "question": "How many GDPR complaints were filed in Germany in 2024?",
+    "answerable": false,
+    "expected_refs": []
+  }
+]
