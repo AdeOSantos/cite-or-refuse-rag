@@ -1,149 +1,97 @@
 # cite-or-refuse-rag
 
-A small RAG pipeline with one rule: if it can't point to the evidence, it doesn't answer.
+A small RAG pipeline over the GDPR that only answers when it can cite the text that backs the answer. If it can't, it says so instead of guessing.
 
-Most RAG demos I've seen will happily answer anything you throw at them. Ask about something that isn't in the documents and you still get a confident, well written answer. It's just made up. I wanted to build the opposite: something that would rather say "I don't know" than guess, and then actually measure how well that works.
+**Status:** early. Right now only the corpus loader works. The pipeline and eval sections below describe what I'm building, not what exists yet.
 
-It's intentionally small (around 200 lines for the core). The interesting part isn't the pipeline, it's the eval.
+## Why
 
-## What it looks like
+Most RAG demos answer everything. Ask about something the documents don't cover and you still get a fluent answer, mostly pulled from the model's own memory. For legal text I'd rather get "that's not in the documents" than a plausible guess, and I want to measure how often it makes that call correctly.
 
-The corpus is the GDPR (articles + recitals). Two questions:
+Two questions from `data/golden.json` show what I mean:
 
-**Q: How long does a controller have to report a personal data breach?**
+- q1: "How long does a controller have to notify the supervisory authority after becoming aware of a personal data breach?" Article 33 covers this (72 hours). It should answer and cite Art. 33.
+- q4: "What was the largest GDPR fine issued in Brazil last year?" The regulation can't answer this. It should refuse, even though the model has probably read plenty about GDPR fines.
 
-> Without undue delay and, where feasible, not later than 72 hours after becoming aware of it [1].
->
-> [1] gdpr-art-33
-
-**Q: What was the largest GDPR fine issued in Brazil last year?**
-
-> I couldn't find this in the documents I have, so I'm not going to guess. The closest thing I found was Article 83 (general conditions for fines), which doesn't mention specific cases.
-
-The second one is the whole point. The model "knows" plenty about GDPR from training, and a normal RAG setup would probably mix that in with the retrieved chunks and give you something plausible. This one refuses, because nothing it retrieved backs the answer.
-
-## How it works
+## Pipeline (planned)
 
 ```
 question
-   │
-   ├── BM25 ──────┐
-   │              ├── RRF fusion ── cross-encoder rerank ── top-k chunks
-   └── vectors ───┘                                              │
-                                                                 ▼
-                                             best score too low? → refuse
-                                                                 │
-                                                                 ▼
-                                             LLM writes answer with [n] citations
-                                                                 │
-                                                                 ▼
-                                             each claim checked against its cited chunk
-                                                                 │
-                                             anything unsupported? → refuse
-                                                                 │
-                                                                 ▼
-                                                              answer
+  -> BM25 + embeddings, merged with RRF
+  -> cross-encoder rerank, keep top k
+  -> best rerank score below threshold? refuse
+  -> LLM answers with [n] citations
+  -> split answer into claims, check each one against its cited chunk (NLI)
+  -> any claim unsupported? refuse
+  -> answer
 ```
 
-There are two places where it can refuse, and they catch different problems:
+There are two refusal points because they catch different failures. The first is "nothing relevant came back". The second is "something relevant came back, but the model added things that aren't in it".
 
-1. **Before generating.** If even the best reranked chunk scores low, the corpus probably doesn't cover the question. No point calling the LLM at all.
-2. **After generating.** The answer gets split into claims, and each one has to be supported by the chunk it cites (checked with an NLI model). The first check catches "there's no evidence". This one catches "there was evidence, but the model went beyond it", which turned out to be the sneakier case.
+BM25 is there for exact terms (article numbers, legal wording), embeddings for questions phrased differently from the text. Vectors will just live in a numpy file, which is fine for a few hundred chunks.
 
-Retrieval is hybrid: BM25 for exact terms (article numbers, legal wording) and embeddings for paraphrased questions, merged with Reciprocal Rank Fusion. A cross-encoder reranks the top results, and its score is also what the first refusal check uses.
+## Eval (planned)
 
-## The eval (the part I actually care about)
+The golden set is `data/golden.json`. Each entry has the question, whether the corpus can answer it, and which article(s) it expects:
 
-`data/golden.jsonl` has questions I wrote by hand. About 30% of them are deliberately unanswerable from the corpus, and they're on topic, like the Brazil fine question above, not "who won the World Cup". Off-topic questions are too easy to refuse and would make the numbers look better than they are.
-
-What gets measured:
-
-- **recall@k**: did the right chunk show up in the top k?
-- **faithfulness**: of the claims in the answers, how many are actually supported by the cited chunk?
-- **refusal precision**: when it refused, was the question really unanswerable?
-- **false-refusal rate**: how often did it refuse a question it *should* have answered?
-- cost per query and p50/p95 latency
-
-```bash
-python eval/eval.py        # all metrics
-python eval/ablation.py    # compares the 3 retrieval setups below
+```json
+{"id": "q4", "question": "What was the largest GDPR fine issued in Brazil last year?", "answerable": false, "expected_refs": []}
 ```
 
-### Results
+It's 5 questions so far, 2 of them unanswerable, all written by hand. The unanswerable ones are on topic on purpose. Refusing "who won the World Cup" is easy and would make the numbers look better than they are.
 
-| Setup | recall@5 | faithfulness | refusal precision | false refusals | cost/query | p95 latency |
-|---|---|---|---|---|---|---|
-| BM25 only | _x_ | _x_ | _x_ | _x_ | _x_ | _x_ |
-| BM25 + vectors (RRF) | _x_ | _x_ | _x_ | _x_ | _x_ | _x_ |
-| + cross-encoder rerank | _x_ | _x_ | _x_ | _x_ | _x_ | _x_ |
+Metrics I want to track:
 
-_N questions, M unanswerable._
+- recall@k: did the expected article come back in the top k
+- faithfulness: share of claims supported by the chunk they cite
+- refusal precision: when it refused, was the question actually unanswerable
+- false refusal rate: how often it refused something it should have answered
+- cost per query, p50/p95 latency
 
-## The tradeoff nobody puts in their README
-
-It's easy to get perfect faithfulness: just refuse everything. Useless, but technically never wrong.
-
-So the number I watch most closely is the false-refusal rate. Raise the support threshold and the made-up answers go away, but it also starts refusing legit questions. Here's what that looked like:
-
-| support threshold | faithfulness | false refusals |
-|---|---|---|
-| 0.5 | _x_ | _x_ |
-| 0.7 | _x_ | _x_ |
-| 0.9 | _x_ | _x_ |
-
-I settled on _x_. For something like legal text, a wrong answer is worse than "I don't know", so I lean careful. If you use this on a different kind of corpus you'll probably want to tune it.
-
-Most of the false refusals I've looked at fall into two buckets:
-- answers that need two chunks combined (neither one alone supports the claim)
-- the answer is there but worded so differently that the NLI model doesn't connect them
-
-## Things that didn't work
-
-_Filling this in as I go. Real attempts only, with what happened and why I dropped them._
-
-## CI
-
-Every push runs a smaller version of the eval in GitHub Actions. If faithfulness drops below the threshold in `config.py`, the build fails. I added this after realizing how easy it is to tweak a prompt, get nicer sounding answers, and quietly make the thing less honest.
-
-There's also `tests/test_refusal.py`, a quick deterministic test with a mocked LLM that checks clearly out-of-corpus questions get refused.
+False refusals are the one I'll watch most. Refusing everything gives perfect faithfulness and a useless tool, so the support threshold is going to be a tradeoff. I'll put real numbers here once I have them.
 
 ## Running it
 
-```bash
-git clone https://github.com/<you>/cite-or-refuse-rag.git
-cd cite-or-refuse-rag
-pip install -e .
+Only ingestion for now, and it only loads the documents and strips the HTML (no chunking or index yet):
 
-export LLM_API_KEY=...
-python -m cite_or_refuse.ingest data/corpus
-python -m cite_or_refuse.answer "Can I ask a company to delete my data?"
-pytest
+```bash
+git clone https://github.com/AdeOSantos/cite-or-refuse-rag.git
+cd cite-or-refuse-rag
+pip install tiktoken
+PYTHONPATH=src python -m cite_or_refuse.ingest data/corpus
 ```
 
-Thresholds, k and model names are all in `src/cite_or_refuse/config.py`.
+No pyproject.toml yet, hence the PYTHONPATH.
 
 ## Layout
 
 ```
-data/corpus/          GDPR text, one file per article
-data/golden.jsonl     eval questions
+data/corpus/        GDPR full text, EUR-Lex HTML (CELEX 32016R0679)
+data/golden.json    eval questions
+data/index/         ingest output (empty for now)
 src/cite_or_refuse/
-  ingest.py           chunking + indexes
-  retrieve.py         hybrid search + RRF
-  rerank.py           cross-encoder
-  answer.py           generation, citations, refusal
-  config.py
-eval/                 metrics + ablation
-tests/
+  ingest.py         loads .html/.htm/.txt/.md and extracts the visible text
 ```
 
-## Limitations
+## TODO
 
-- The golden set is small and I wrote it myself, so take the numbers as a signal, not a benchmark.
-- Multi-hop questions are the weak spot (see the false-refusal section).
-- English only for now. No tables or images.
-- Vectors live in a numpy file. That's plenty for a few hundred chunks. For a real deployment you'd swap in a proper vector store.
+- [x] load the corpus, strip HTML
+- [ ] split the EUR-Lex HTML into articles and recitals so ids match golden.json (`gdpr-art-33` etc.)
+- [ ] chunking (tiktoken, currently 400 tokens with 50 overlap)
+- [ ] BM25 + vector index
+- [ ] RRF + reranker
+- [ ] answer generation + both refusal checks
+- [ ] eval script, plus an ablation: BM25 only / hybrid / hybrid + rerank
+- [ ] grow the golden set, keep roughly 30% unanswerable
+- [ ] CI that runs a small eval and fails if faithfulness drops
+- [ ] pyproject.toml, LICENSE file
+
+## Limitations I already expect
+
+- The golden set is small and I'm writing it myself, so the numbers will be a signal, not a benchmark.
+- Questions that need two articles combined will probably trip the claim check, since neither chunk alone supports the answer.
+- English only.
 
 ## License
 
-MIT. The GDPR text comes from EUR-Lex and is reused under the EU's reuse policy, with attribution.
+MIT. The GDPR text is from EUR-Lex and reused under the EU's reuse policy, with attribution.

@@ -5,9 +5,14 @@ from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
 
-
+import tiktoken
 
 SUPPORTED_EXTENSIONS = [".html", ".htm", ".txt", ".md"]
+
+DEFAULT_ENCODING = "cl100k_base"
+DEFAULT_CHUNK_SIZE = 400
+DEFAULT_CHUNK_OVERLAP = 64
+
 
 
 @dataclass(frozen=True)
@@ -15,6 +20,20 @@ class SourceDocument:
     doc_id: str
     source_path: str
     text: str
+
+
+
+@dataclass(frozen=True)
+class Chunk:
+    chunk_id: str
+    doc_id: str
+    source_path: str
+    chunk_idx: int
+    token_start: int
+    token_end: int
+    text: str
+
+
 
 class _VisibleTextParser(HTMLParser):
     def __init__(self) -> None:
