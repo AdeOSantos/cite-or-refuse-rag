@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+
+  eval:
+    # Small eval against the real model. Fails the build if faithfulness drops
+    # under the threshold. Skipped when the repo has no ANTHROPIC_API_KEY secret.
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      FASTEMBED_CACHE_PATH: /home/runner/.cache/fastembed
+    steps:
+      - name: Check for API key
+        id: key
+        run: echo "present=${{ env.ANTHROPIC_API_KEY != '' }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        if: steps.key.outputs.present == 'true'
+      - uses: actions/setup-python@v7
+        if: steps.key.outputs.present == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache@v6
+        if: steps.key.outputs.present == 'true'
+        with:
+          path: /home/runner/.cache/fastembed
+          key: fastembed-${{ hashFiles('src/cite_or_refuse/config.py') }}
+      - if: steps.key.outputs.present == 'true'
+        run: pip install -e .
+      - if: steps.key.outputs.present == 'true'
+        run: python -m cite_or_refuse.ingest
+      - if: steps.key.outputs.present == 'true'
+        run: >
+          python -m cite_or_refuse.evaluate --limit 12 -v
+          --fail-under "$(python -c 'from cite_or_refuse.config import SETTINGS; print(SETTINGS.min_faithfulness)')"
+          --out eval-report.json
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.key.outputs.present == 'true'
+        with:
+          name: eval-report
+          path: eval-report.json
