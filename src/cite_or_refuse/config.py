@@ -28,8 +28,8 @@ class Settings:
     rrf_k: int = 60
 
     # refusal gate 1: best reranker score (sigmoid, 0..1) below this -> refuse before calling the LLM.
-    # rough guess for now, tune once the eval exists
-    min_rerank_score: float = 0.10
+    # 0.05 and 0.10 gave the same numbers on the sweep, went with the lower one (see README)
+    min_rerank_score: float = 0.05
 
     # LLM
     answer_model: str = "claude-opus-5-5"

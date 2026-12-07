@@ -165,6 +165,7 @@ class Retriever:
         if self.reranker is None:
             raise RuntimeError("hybrid_rerank needs a reranker")
         pool = fused[: s.rerank_pool]
+        # TODO: MiniLM misses "sells goods" vs "offering of goods" (q14). try a bigger cross-encoder?
         rerank_scores = self.reranker.score(query, [embedding_text(self.chunks[i]) for i in pool])
         ranked = sorted(zip(pool, rerank_scores), key=lambda p: -p[1])[:k]
         return [Hit(self.chunks[i], score) for i, score in ranked]
