@@ -4,7 +4,8 @@
     "question": "How long does a controller have to notify the supervisory authority after becoming aware of a personal data breach?",
     "answerable": true,
     "expected_refs": [
-      "gdpr-art-33"
+      "gdpr-art-33",
+      "gdpr-rec-85"
     ]
   },
   {
@@ -12,7 +13,8 @@
     "question": "How long does a controller normally have to respond to a data subject request?",
     "answerable": true,
     "expected_refs": [
-      "gdpr-art-12"
+      "gdpr-art-12",
+      "gdpr-rec-59"
     ]
   },
   {
@@ -56,7 +58,8 @@
     "question": "On what grounds can I ask a controller to erase my personal data?",
     "answerable": true,
     "expected_refs": [
-      "gdpr-art-17"
+      "gdpr-art-17",
+      "gdpr-rec-65"
     ]
   },
   {
@@ -64,7 +67,8 @@
     "question": "What legal bases make processing of personal data lawful?",
     "answerable": true,
     "expected_refs": [
-      "gdpr-art-6"
+      "gdpr-art-6",
+      "gdpr-rec-40"
     ]
   },
   {
@@ -80,7 +84,8 @@
     "question": "Which categories of personal data are considered special categories?",
     "answerable": true,
     "expected_refs": [
-      "gdpr-art-9"
+      "gdpr-art-9",
+      "gdpr-rec-51"
     ]
   },
   {
@@ -88,7 +93,8 @@
     "question": "In what format must personal data be provided under the right to data portability?",
     "answerable": true,
     "expected_refs": [
-      "gdpr-art-20"
+      "gdpr-art-20",
+      "gdpr-rec-68"
     ]
   },
   {
@@ -96,7 +102,9 @@
     "question": "When is a data protection impact assessment required?",
     "answerable": true,
     "expected_refs": [
-      "gdpr-art-35"
+      "gdpr-art-35",
+      "gdpr-rec-90",
+      "gdpr-rec-91"
     ]
   },
   {
@@ -104,7 +112,8 @@
     "question": "Does the GDPR apply to a company outside the EU that sells goods to people in the EU?",
     "answerable": true,
     "expected_refs": [
-      "gdpr-art-3"
+      "gdpr-art-3",
+      "gdpr-rec-23"
     ]
   },
   {
@@ -120,7 +129,8 @@
     "question": "What must a contract between a controller and a processor include?",
     "answerable": true,
     "expected_refs": [
-      "gdpr-art-28"
+      "gdpr-art-28",
+      "gdpr-rec-81"
     ]
   },
   {
@@ -128,7 +138,8 @@
     "question": "When does a controller have to tell data subjects about a personal data breach?",
     "answerable": true,
     "expected_refs": [
-      "gdpr-art-34"
+      "gdpr-art-34",
+      "gdpr-rec-86"
     ]
   },
   {
@@ -144,7 +155,8 @@
     "question": "Can I object to my personal data being used for direct marketing?",
     "answerable": true,
     "expected_refs": [
-      "gdpr-art-21"
+      "gdpr-art-21",
+      "gdpr-rec-70"
     ]
   },
   {
@@ -168,7 +180,8 @@
     "question": "When must a controller not established in the EU designate a representative in the Union?",
     "answerable": true,
     "expected_refs": [
-      "gdpr-art-27"
+      "gdpr-art-27",
+      "gdpr-rec-80"
     ]
   },
   {
@@ -184,7 +197,8 @@
     "question": "What information must be given to a data subject when their data is collected from them?",
     "answerable": true,
     "expected_refs": [
-      "gdpr-art-13"
+      "gdpr-art-13",
+      "gdpr-rec-61"
     ]
   },
   {
@@ -240,7 +254,8 @@
     "question": "What are binding corporate rules used for?",
     "answerable": true,
     "expected_refs": [
-      "gdpr-art-47"
+      "gdpr-art-47",
+      "gdpr-rec-110"
     ]
   },
   {
