@@ -3,19 +3,25 @@
     "id": "q1",
     "question": "How long does a controller have to notify the supervisory authority after becoming aware of a personal data breach?",
     "answerable": true,
-    "expected_refs": ["gdpr-art-33"]
+    "expected_refs": [
+      "gdpr-art-33"
+    ]
   },
   {
     "id": "q2",
     "question": "How long does a controller normally have to respond to a data subject request?",
     "answerable": true,
-    "expected_refs": ["gdpr-art-12"]
+    "expected_refs": [
+      "gdpr-art-12"
+    ]
   },
   {
     "id": "q3",
     "question": "What is the default minimum age for a child to consent to information society services under GDPR, and how low may Member States set it?",
     "answerable": true,
-    "expected_refs": ["gdpr-art-8"]
+    "expected_refs": [
+      "gdpr-art-8"
+    ]
   },
   {
     "id": "q4",
@@ -26,6 +32,313 @@
   {
     "id": "q5",
     "question": "How many GDPR complaints were filed in Germany in 2024?",
+    "answerable": false,
+    "expected_refs": []
+  },
+  {
+    "id": "q6",
+    "question": "What is the maximum administrative fine for infringing the basic principles for processing?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-83"
+    ]
+  },
+  {
+    "id": "q7",
+    "question": "When does an organisation have to designate a data protection officer?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-37"
+    ]
+  },
+  {
+    "id": "q8",
+    "question": "On what grounds can I ask a controller to erase my personal data?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-17"
+    ]
+  },
+  {
+    "id": "q9",
+    "question": "What legal bases make processing of personal data lawful?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-6"
+    ]
+  },
+  {
+    "id": "q10",
+    "question": "Can a data subject withdraw consent, and how easy must that be?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-7"
+    ]
+  },
+  {
+    "id": "q11",
+    "question": "Which categories of personal data are considered special categories?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-9"
+    ]
+  },
+  {
+    "id": "q12",
+    "question": "In what format must personal data be provided under the right to data portability?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-20"
+    ]
+  },
+  {
+    "id": "q13",
+    "question": "When is a data protection impact assessment required?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-35"
+    ]
+  },
+  {
+    "id": "q14",
+    "question": "Does the GDPR apply to a company outside the EU that sells goods to people in the EU?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-3"
+    ]
+  },
+  {
+    "id": "q15",
+    "question": "How does the GDPR define pseudonymisation?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-4"
+    ]
+  },
+  {
+    "id": "q16",
+    "question": "What must a contract between a controller and a processor include?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-28"
+    ]
+  },
+  {
+    "id": "q17",
+    "question": "When does a controller have to tell data subjects about a personal data breach?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-34"
+    ]
+  },
+  {
+    "id": "q18",
+    "question": "Are small organisations exempt from keeping records of processing activities?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-30"
+    ]
+  },
+  {
+    "id": "q19",
+    "question": "Can I object to my personal data being used for direct marketing?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-21"
+    ]
+  },
+  {
+    "id": "q20",
+    "question": "Do I have the right not to be subject to a decision based solely on automated processing?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-22"
+    ]
+  },
+  {
+    "id": "q21",
+    "question": "Can personal data be transferred to a third country that has an adequacy decision?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-45"
+    ]
+  },
+  {
+    "id": "q22",
+    "question": "When must a controller not established in the EU designate a representative in the Union?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-27"
+    ]
+  },
+  {
+    "id": "q23",
+    "question": "What does the principle of storage limitation require?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-5"
+    ]
+  },
+  {
+    "id": "q24",
+    "question": "What information must be given to a data subject when their data is collected from them?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-13"
+    ]
+  },
+  {
+    "id": "q25",
+    "question": "Can I get a copy of the personal data a company holds about me?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-15"
+    ]
+  },
+  {
+    "id": "q26",
+    "question": "Who can claim compensation for damage caused by an infringement of the GDPR?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-82"
+    ]
+  },
+  {
+    "id": "q27",
+    "question": "Where can a data subject lodge a complaint with a supervisory authority?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-77"
+    ]
+  },
+  {
+    "id": "q28",
+    "question": "What does data protection by design and by default mean for a controller?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-25"
+    ]
+  },
+  {
+    "id": "q29",
+    "question": "From what date does the GDPR apply?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-99"
+    ]
+  },
+  {
+    "id": "q30",
+    "question": "Which supervisory authority leads for cross-border processing?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-56"
+    ]
+  },
+  {
+    "id": "q31",
+    "question": "What are binding corporate rules used for?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-47"
+    ]
+  },
+  {
+    "id": "q32",
+    "question": "Can I have inaccurate personal data about me corrected?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-16"
+    ]
+  },
+  {
+    "id": "q33",
+    "question": "When can a data subject ask to restrict processing of their data?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-art-18"
+    ]
+  },
+  {
+    "id": "q34",
+    "question": "Can online identifiers like IP addresses or cookie identifiers identify a person?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-rec-30",
+      "gdpr-art-4"
+    ]
+  },
+  {
+    "id": "q35",
+    "question": "Can preventing fraud be a legitimate interest of the controller?",
+    "answerable": true,
+    "expected_refs": [
+      "gdpr-rec-47"
+    ]
+  },
+  {
+    "id": "q36",
+    "question": "How much did the French CNIL fine Google in 2019?",
+    "answerable": false,
+    "expected_refs": []
+  },
+  {
+    "id": "q37",
+    "question": "Who is the current European Data Protection Supervisor?",
+    "answerable": false,
+    "expected_refs": []
+  },
+  {
+    "id": "q38",
+    "question": "Does the GDPR still apply in the United Kingdom after Brexit?",
+    "answerable": false,
+    "expected_refs": []
+  },
+  {
+    "id": "q39",
+    "question": "How large was the fine Meta received in 2023 for transferring personal data to the United States?",
+    "answerable": false,
+    "expected_refs": []
+  },
+  {
+    "id": "q40",
+    "question": "How many supervisory authorities have published guidance on cookie banners?",
+    "answerable": false,
+    "expected_refs": []
+  },
+  {
+    "id": "q41",
+    "question": "How much does it typically cost a small company to appoint a data protection officer?",
+    "answerable": false,
+    "expected_refs": []
+  },
+  {
+    "id": "q42",
+    "question": "Which AI systems does the EU AI Act classify as high-risk?",
+    "answerable": false,
+    "expected_refs": []
+  },
+  {
+    "id": "q43",
+    "question": "What age of digital consent has France chosen for information society services?",
+    "answerable": false,
+    "expected_refs": []
+  },
+  {
+    "id": "q44",
+    "question": "When was the EU-US Data Privacy Framework adequacy decision adopted?",
+    "answerable": false,
+    "expected_refs": []
+  },
+  {
+    "id": "q45",
+    "question": "How many personal data breaches were notified to the Irish Data Protection Commission in 2022?",
+    "answerable": false,
+    "expected_refs": []
+  },
+  {
+    "id": "q46",
+    "question": "What penalties can be imposed under the California Consumer Privacy Act?",
     "answerable": false,
     "expected_refs": []
   }
