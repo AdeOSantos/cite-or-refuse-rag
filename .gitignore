@@ -1,2 +1,8 @@
 .copilot/*
-
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+data/index/
